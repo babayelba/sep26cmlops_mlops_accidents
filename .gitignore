@@ -1,13 +1,23 @@
-# Byte-compiled / optimized / DLL files
+
+# ============================================================
+# PYTHON
+# ============================================================
+
+# Byte-compiled / optimized files
 __pycache__/
 *.py[cod]
+*$py.class
 
 # C extensions
 *.so
 
-# Distribution / packaging
-.Python
+# Python virtual environments
+.venv/
+venv/
 env/
+
+# Python packaging
+.Python
 build/
 develop-eggs/
 dist/
@@ -24,66 +34,124 @@ var/
 *.egg
 
 # PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
+
+# ============================================================
+# DEPENDENCIES AND ENVIRONMENT VARIABLES
+# ============================================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
 
-# Unit test / coverage reports
-htmlcov/
+# ============================================================
+# TESTS AND CODE QUALITY
+# ============================================================
+
+.pytest_cache/
 .tox/
+.nox/
 .coverage
 .coverage.*
-.cache
+htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
 
-# Translations
-*.mo
-*.pot
+# Mypy / Ruff
+.mypy_cache/
+.ruff_cache/
 
-# Django stuff:
+# ============================================================
+# LOGS
+# ============================================================
+
 *.log
+logs/*
 
-# Sphinx documentation
-docs/_build/
+# ============================================================
+# JUPYTER NOTEBOOKS
+# ============================================================
 
-# PyBuilder
-target/
-
-# DotEnv configuration
-.env
-
-# Database
-*.db
-*.rdb
-
-# Pycharm
-.idea
-
-# VS Code
-.vscode/
-
-# Spyder
-.spyproject/
-
-# Jupyter NB Checkpoints
 .ipynb_checkpoints/
 
-# exclude data from source control by default
-/data/
+# ============================================================
+# DATA SCIENCE / MLOPS
+# ============================================================
 
-# Mac OS-specific storage files
+# Raw and processed datasets (BAAC)
+# Do not version large datasets directly with Git
+/data/raw/
+/data/interim/
+/data/processed/
+/data/external/
+
+# Generated model files
+models/*.pkl
+models/*.joblib
+models/*.model
+models/*.h5
+models/*.pt
+models/*.pth
+
+# Generated experiment outputs
+mlruns/
+mlartifacts/
+
+# DVC cache
+.dvc/cache/
+
+# ============================================================
+# DATABASES
+# ============================================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.rdb
+
+# ============================================================
+# IDE AND EDITORS
+# ============================================================
+
+.idea/
+.vscode/
+.spyproject/
+
+# ============================================================
+# DOCUMENTATION
+# ============================================================
+
+docs/_build/
+target/
+
+# ============================================================
+# OPERATING SYSTEM
+# ============================================================
+
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
 
-# vim
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ============================================================
+# TEMPORARY FILES
+# ============================================================
+
 *.swp
 *.swo
-
-# Mypy cache
-.mypy_cache/
+*.tmp
+*.bak
