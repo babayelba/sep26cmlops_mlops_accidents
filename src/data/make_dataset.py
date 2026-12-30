@@ -1,4 +1,4 @@
-"""Télécharge les fichiers BAAC (accidents de la route) depuis data.gouv.fr.
+"""On télécharge les fichiers BAAC (accidents de la route) depuis data.gouv.fr.
 
 Utilisation, depuis la racine du projet :
     uv run python -m src.data.make_dataset                    # 2019
