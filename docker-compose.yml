@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: accidents
+      POSTGRES_DB: accidents
+      # Le mot de passe est lu dans le fichier .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copiez .env.example en .env}
+    ports:
+      # Accessible seulement depuis cet ordinateur
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Conserve les données après un arrêt
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      # Vérifie que la base est prête
+      test: ["CMD-SHELL", "pg_isready -U accidents"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  db:
